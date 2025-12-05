@@ -1,0 +1,237 @@
+================================================================================
+FREEBSD VIRTUAL MEMORY MANAGEMENT - LINES OF CODE ANALYSIS
+================================================================================
+
+This report analyzes the lines of code for FreeBSD virtual memory management
+at file granularity, including both C source files and header files.
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Total files analyzed: 88
+Total lines of code: 65,795
+Blank lines: 10,525
+Comment lines: 25,302
+Total lines (code + blank + comments): 101,622
+
+================================================================================
+BREAKDOWN BY FILE TYPE
+================================================================================
+
+C source files (.c): 39 files, 60,623 lines of code
+Header files (.h): 49 files, 5,172 lines of code
+
+================================================================================
+BREAKDOWN BY CATEGORY
+================================================================================
+
+1. Core VM files (sys/vm/):
+   52 files, 30,415 lines of code
+   Includes: VM objects, page management, paging, memory allocation (UMA), etc.
+
+2. Architecture-specific pmap files:
+   25 files, 34,638 lines of code
+   Includes: Physical memory management for amd64, i386, arm, arm64, powerpc, riscv
+
+3. Architecture-specific VM headers:
+   11 files, 742 lines of code
+   Includes: vm.h and vmparam.h for each architecture
+
+================================================================================
+DETAILED REPORT BY FILE
+================================================================================
+
+github.com/AlDanial/cloc v 1.98  T=0.14 s (636.5 files/s, 734974.2 lines/s)
+--------------------------------------------------------------------------------------
+File                                               blank        comment           code
+--------------------------------------------------------------------------------------
+sys/amd64/amd64/pmap.c                              1167           2433           8722
+sys/arm64/arm64/pmap.c                              1003           2042           7167
+sys/arm/arm/pmap-v6.c                                669           1868           4424
+sys/i386/i386/pmap.c                                 584           1490           4406
+sys/vm/uma_core.c                                    719           1165           4098
+sys/riscv/riscv/pmap.c                               581           1179           3758
+sys/vm/vm_page.c                                     583           1650           3696
+sys/vm/vm_map.c                                      457           1335           3641
+sys/vm/swap_pager.c                                  345            842           2274
+sys/powerpc/booke/pmap.c                             464            608           2054
+sys/vm/vm_object.c                                   278            787           1781
+sys/vm/vm_fault.c                                    214            760           1500
+sys/vm/vm_phys.c                                     186            452           1457
+sys/vm/vm_pageout.c                                  230            840           1379
+sys/vm/vm_mmap.c                                     147            300           1260
+sys/vm/vnode_pager.c                                 177            360           1145
+sys/vm/vm_reserv.c                                   116            393            997
+sys/vm/vm_kern.c                                     107            253            711
+sys/i386/i386/pmap_base.c                            210            104            668
+sys/powerpc/booke/pmap_32.c                          174            198            616
+sys/arm64/iommu/iommu_pmap.c                         139            168            556
+sys/vm/vm_glue.c                                      84            198            544
+sys/vm/vm_page.h                                      82            403            507
+sys/powerpc/booke/pmap_64.c                          113            160            500
+sys/vm/vm_meter.c                                     48             59            460
+sys/vm/device_pager.c                                 62             85            410
+sys/vm/vm_pager.c                                     89            142            395
+sys/vm/uma_int.h                                      98            224            358
+sys/amd64/include/pmap.h                              73            152            356
+sys/vm/vm_map.h                                       49            167            338
+sys/vm/memguard.c                                     52            147            310
+sys/arm/include/pmap_var.h                           112             77            303
+sys/vm/vm_swapout.c                                   29            126            266
+sys/vm/vm_domainset.c                                 52            125            233
+sys/vm/phys_pager.c                                   29             57            226
+sys/vm/vm_object.h                                    36            133            224
+sys/powerpc/include/pmap.h                            41            101            219
+sys/vm/vm_pager.h                                     39             71            216
+sys/vm/vm_pagequeue.h                                 43            234            200
+sys/powerpc/powerpc/pmap_dispatch.c                   30             52            196
+sys/vm/vm_unix.c                                      14             51            179
+sys/vm/uma.h                                          74            508            169
+sys/powerpc/include/vmparam.h                         43            120            164
+sys/vm/vm_radix.h                                     36            166            159
+sys/i386/include/pmap.h                               40             80            152
+sys/arm64/include/vmparam.h                           39            159            143
+sys/vm/sg_pager.c                                     25             65            139
+sys/vm/uma_dbg.c                                      29             80            135
+sys/vm/redzone.c                                      23             38            124
+sys/arm64/include/pmap.h                              41             39            123
+sys/vm/vm_init.c                                      27            131            116
+sys/vm/vm_extern.h                                    13             42            113
+sys/amd64/include/vmparam.h                           37            168            102
+sys/riscv/include/vmparam.h                           29            134            100
+sys/riscv/include/pmap.h                              33             40             99
+sys/arm/include/pmap.h                                31             76             92
+sys/i386/include/vmparam.h                            35            124             92
+sys/i386/include/pmap_base.h                           5             30             90
+sys/vm/vm_phys.h                                      14             49             88
+sys/vm/vm.h                                           24             76             83
+sys/arm/include/vmparam.h                             32             94             79
+sys/vm/pmap.h                                         10             93             71
+sys/vm/vm_dumpset.h                                   12             27             62
+sys/vm/vm_param.h                                      9             71             56
+sys/vm/vm_radix.c                                     12             64             50
+sys/vm/swap_pager.h                                    8             38             46
+sys/i386/include/pmap_pae.h                           12             75             42
+sys/i386/include/pmap_nopae.h                         12             47             38
+sys/vm/_vm_phys.h                                      8             32             31
+sys/vm/vm_reserv.h                                     6             38             29
+sys/vm/memguard.h                                      5             27             28
+sys/vm/vm_domainset.h                                  5             30             26
+sys/vm/vm_pageout.h                                   12             74             21
+sys/arm64/iommu/iommu_pmap.h                           6             32             20
+sys/vm/vnode_pager.h                                   4             35             18
+sys/i386/i386/pmap_pae.c                               2             29             16
+sys/vm/vm_kern.h                                       2             60             16
+sys/arm/include/vm.h                                   4             28             14
+sys/arm64/include/vm.h                                 6             27             14
+sys/i386/i386/pmap_nopae.c                             2             29             14
+sys/i386/include/vm.h                                  5             29             12
+sys/powerpc/include/vm.h                               5             28             12
+sys/vm/uma_dbg.h                                       5             36             11
+sys/riscv/include/vm.h                                 5             26             10
+sys/vm/redzone.h                                       3             27              8
+sys/amd64/include/_pmap.h                              3             29              7
+sys/vm/_vm_radix.h                                     4             32              7
+sys/vm/uma_align_mask.h                                3             29              4
+--------------------------------------------------------------------------------------
+SUM:                                               10525          25302          65795
+--------------------------------------------------------------------------------------
+
+================================================================================
+COMPLETE FILE LIST (88 files)
+================================================================================
+
+  1. sys/amd64/amd64/pmap.c
+  2. sys/amd64/include/_pmap.h
+  3. sys/amd64/include/pmap.h
+  4. sys/amd64/include/vm.h
+  5. sys/amd64/include/vmparam.h
+  6. sys/arm64/arm64/pmap.c
+  7. sys/arm64/include/pmap.h
+  8. sys/arm64/include/vm.h
+  9. sys/arm64/include/vmparam.h
+ 10. sys/arm64/iommu/iommu_pmap.c
+ 11. sys/arm64/iommu/iommu_pmap.h
+ 12. sys/arm/arm/pmap-v6.c
+ 13. sys/arm/include/pmap.h
+ 14. sys/arm/include/pmap_var.h
+ 15. sys/arm/include/vm.h
+ 16. sys/arm/include/vmparam.h
+ 17. sys/i386/i386/pmap_base.c
+ 18. sys/i386/i386/pmap.c
+ 19. sys/i386/i386/pmap_nopae.c
+ 20. sys/i386/i386/pmap_pae.c
+ 21. sys/i386/include/pmap_base.h
+ 22. sys/i386/include/pmap.h
+ 23. sys/i386/include/pmap_nopae.h
+ 24. sys/i386/include/pmap_pae.h
+ 25. sys/i386/include/vm.h
+ 26. sys/i386/include/vmparam.h
+ 27. sys/powerpc/booke/pmap_32.c
+ 28. sys/powerpc/booke/pmap_64.c
+ 29. sys/powerpc/booke/pmap.c
+ 30. sys/powerpc/include/pmap.h
+ 31. sys/powerpc/include/vm.h
+ 32. sys/powerpc/include/vmparam.h
+ 33. sys/powerpc/powerpc/pmap_dispatch.c
+ 34. sys/riscv/include/pmap.h
+ 35. sys/riscv/include/vm.h
+ 36. sys/riscv/include/vmparam.h
+ 37. sys/riscv/riscv/pmap.c
+ 38. sys/vm/device_pager.c
+ 39. sys/vm/memguard.c
+ 40. sys/vm/memguard.h
+ 41. sys/vm/phys_pager.c
+ 42. sys/vm/pmap.h
+ 43. sys/vm/redzone.c
+ 44. sys/vm/redzone.h
+ 45. sys/vm/sg_pager.c
+ 46. sys/vm/swap_pager.c
+ 47. sys/vm/swap_pager.h
+ 48. sys/vm/uma_align_mask.h
+ 49. sys/vm/uma_core.c
+ 50. sys/vm/uma_dbg.c
+ 51. sys/vm/uma_dbg.h
+ 52. sys/vm/uma.h
+ 53. sys/vm/uma_int.h
+ 54. sys/vm/vm_domainset.c
+ 55. sys/vm/vm_domainset.h
+ 56. sys/vm/vm_dumpset.h
+ 57. sys/vm/vm_extern.h
+ 58. sys/vm/vm_fault.c
+ 59. sys/vm/vm_glue.c
+ 60. sys/vm/vm.h
+ 61. sys/vm/vm_init.c
+ 62. sys/vm/vm_kern.c
+ 63. sys/vm/vm_kern.h
+ 64. sys/vm/vm_map.c
+ 65. sys/vm/vm_map.h
+ 66. sys/vm/vm_meter.c
+ 67. sys/vm/vm_mmap.c
+ 68. sys/vm/vm_object.c
+ 69. sys/vm/vm_object.h
+ 70. sys/vm/vm_page.c
+ 71. sys/vm/vm_page.h
+ 72. sys/vm/vm_pageout.c
+ 73. sys/vm/vm_pageout.h
+ 74. sys/vm/vm_pagequeue.h
+ 75. sys/vm/vm_pager.c
+ 76. sys/vm/vm_pager.h
+ 77. sys/vm/vm_param.h
+ 78. sys/vm/vm_phys.c
+ 79. sys/vm/_vm_phys.h
+ 80. sys/vm/vm_phys.h
+ 81. sys/vm/vm_radix.c
+ 82. sys/vm/_vm_radix.h
+ 83. sys/vm/vm_radix.h
+ 84. sys/vm/vm_reserv.c
+ 85. sys/vm/vm_reserv.h
+ 86. sys/vm/vm_swapout.c
+ 87. sys/vm/vm_unix.c
+ 88. sys/vm/vnode_pager.c
+ 89. sys/vm/vnode_pager.h
+
+================================================================================
+END OF REPORT
+================================================================================
